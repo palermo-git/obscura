@@ -53,9 +53,9 @@ defmodule Obscura.MixProject do
       {:rustler_precompiled, "~> 0.9", only: [:dev, :test], runtime: false, override: true},
       {:stream_data, "~> 1.4", only: :test},
       {:phoenix, "~> 1.8", only: :test, runtime: false},
-      {:nx, "~> 0.12", optional: true},
+      {:nx, "~> 0.12 or ~> 1.0", optional: true},
       {:bumblebee, "~> 0.7", optional: true},
-      {:safetensors, "~> 0.1.3", optional: true},
+      {:safetensors, "~> 0.1.3 or ~> 0.2.0", optional: true},
       {:ex_phone_number, "~> 0.4.11", optional: true}
     ]
 
@@ -145,7 +145,7 @@ defmodule Obscura.MixProject do
 
   defp real_model_deps do
     if System.get_env("OBSCURA_REAL_MODEL") == "1" do
-      [{:exla, "~> 0.12", only: [:dev, :test], optional: true}]
+      [{:exla, "~> 0.12 or ~> 1.0", only: [:dev, :test], optional: true}]
     else
       []
     end
@@ -155,7 +155,7 @@ defmodule Obscura.MixProject do
     if System.get_env("OBSCURA_REAL_MODEL_BACKEND") == "emily" or
          System.get_env("OBSCURA_MLX_MODEL") == "1" or
          System.get_env("OBSCURA_GLINER_NATIVE") == "1" do
-      [{:emily, "~> 0.6", only: [:dev, :test], optional: true}]
+      [{:emily, "~> 0.6 or ~> 1.0", only: [:dev, :test], optional: true}]
     else
       []
     end

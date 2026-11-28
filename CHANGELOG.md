@@ -2,6 +2,11 @@
 
 All notable changes to Obscura are documented in this file.
 
+## Unreleased
+
+- Added support for Nx 1.x, Bumblebee 0.8, and Safetensors 0.2 in optional
+  model profiles.
+
 ## 0.2.0 - 2026-09-05
 
 - Added the stable `:efficient` CPU profile with deterministic recognition and
